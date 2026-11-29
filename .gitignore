@@ -1,2 +1,4 @@
 assets/airbnb/
 .DS_Store
+wp-theme/
+dist/
