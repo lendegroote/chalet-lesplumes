@@ -1,0 +1,13 @@
+/* Edit mode ("Pagina bewerken"), only loaded for logged-in editors */
+.clp-editing .reveal,.clp-editing .reveal-img,.clp-editing .split-words .w{opacity:1!important;transform:none!important}
+.clp-editing [data-edit]{outline:1px dashed rgba(201,75,23,.45);outline-offset:4px;border-radius:2px;cursor:text;transition:outline-color .2s}
+.clp-editing [data-edit]:hover{outline-color:#c94b17}
+.clp-editing [data-edit]:focus{outline:2px solid #c94b17;background:rgba(255,255,255,.35)}
+.clp-editing [data-edit-img]{cursor:pointer;outline:2px dashed rgba(201,75,23,.6);outline-offset:-6px}
+.clp-editing [data-edit-img]:hover{outline-color:#c94b17;filter:brightness(.92)}
+.clp-editbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);background:#000f0f;color:#f7f3ed;padding:10px 12px 10px 18px;border-radius:4px;font:14px/1.4 Montserrat,system-ui,sans-serif}
+.clp-editbar span{margin-right:6px}
+.clp-editbar button{font:inherit;border:1px solid rgba(247,243,237,.35);background:transparent;color:#f7f3ed;padding:7px 14px;border-radius:4px;cursor:pointer}
+.clp-editbar button.is-primary{background:#c94b17;border-color:#c94b17}
+.clp-editbar.is-busy{opacity:.6;pointer-events:none}
+#wp-admin-bar-clp-edit>a{background:#c94b17!important;color:#fff!important}

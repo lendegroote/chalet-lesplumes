@@ -218,3 +218,101 @@ add_action('after_switch_theme', function () {
     }
     flush_rewrite_rules();
 });
+
+/* ---------- Not live yet: visitors see a "binnenkort" page (Len 29 Nov: wait for Veerle's go) ----------
+   Logged-in users see the real site. Switch on in Instellingen > Lezen > "Website live voor bezoekers". */
+
+add_action('admin_init', function () {
+    register_setting('reading', 'clp_live', ['type' => 'boolean', 'sanitize_callback' => fn($v) => $v ? 1 : 0]);
+    add_settings_field('clp_live', 'Website live voor bezoekers', function () {
+        echo '<label><input type="checkbox" name="clp_live" value="1"' . checked(get_option('clp_live'), 1, false) . '> Aan = iedereen ziet de site. Uit = bezoekers zien "Binnenkort terug online", ingelogde gebruikers zien de site.</label>';
+    }, 'reading');
+});
+
+add_action('template_redirect', function () {
+    if (get_option('clp_live') || is_user_logged_in()) return;
+    status_header(503);
+    header('Retry-After: 86400');
+    header('X-Robots-Tag: noindex, nofollow');
+    nocache_headers();
+    $logo = esc_url(get_template_directory_uri() . '/assets/logo.png');
+    echo '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Chalet Les Plumes</title>'
+       . '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7f3ed;color:#000f0f;font-family:Georgia,serif;text-align:center;padding:24px}img{width:64px;margin-bottom:24px}h1{font-weight:400;font-size:32px;margin:0 0 8px}p{margin:0;font-size:17px;line-height:1.6}</style></head>'
+       . '<body><div><img src="' . $logo . '" alt=""><h1>Chalet Les Plumes</h1><p>Onze website is binnenkort terug online.</p></div></body></html>';
+    exit;
+}, 0);
+
+add_filter('wp_robots', function ($robots) {
+    if (!get_option('clp_live')) { $robots['noindex'] = true; $robots['nofollow'] = true; }
+    return $robots;
+});
+
+/* ---------- Edit on the page itself ----------
+   Templates print texts with clp_e() and photos with clp_img(). Changes made with "Pagina bewerken"
+   are stored per page in the meta field _clp_edits (key => value); the previous version is kept in _clp_edits_prev. */
+
+function clp_edits() {
+    static $edits = null;
+    if ($edits === null) {
+        $id = get_queried_object_id();
+        $edits = $id ? (array) get_post_meta($id, '_clp_edits', true) : [];
+    }
+    return $edits;
+}
+
+function clp_e($key, $default) {
+    $e = clp_edits();
+    echo array_key_exists($key, $e) ? wp_kses_post($e[$key]) : $default;
+}
+
+function clp_img($key, $default) {
+    $e = clp_edits();
+    echo esc_url(!empty($e[$key]) ? $e[$key] : $default);
+}
+
+function clp_can_edit() {
+    $id = get_queried_object_id();
+    return $id && is_page() && current_user_can('edit_page', $id);
+}
+
+add_action('admin_bar_menu', function ($bar) {
+    if (is_admin() || !clp_can_edit()) return;
+    $bar->remove_node('edit'); // the block editor would show an empty page: texts live in the template
+    $bar->add_node(['id' => 'clp-edit', 'title' => '✎ Bewerk deze pagina', 'href' => '#clp-edit', 'meta' => ['class' => 'clp-edit-toggle']]);
+}, 999);
+
+add_action('wp_enqueue_scripts', function () {
+    if (!clp_can_edit()) return;
+    wp_enqueue_media();
+    $dir = get_template_directory();
+    wp_enqueue_style('clp-edit', get_template_directory_uri() . '/edit.css', [], (string) filemtime("$dir/edit.css"));
+    wp_enqueue_script('clp-edit', get_template_directory_uri() . '/edit.js', ['clp-site'], (string) filemtime("$dir/edit.js"), true);
+    wp_localize_script('clp-edit', 'CLP_EDIT', [
+        'url' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('clp_edit'), 'page' => get_queried_object_id(),
+        'hasPrev' => (bool) get_post_meta(get_queried_object_id(), '_clp_edits_prev', true),
+    ]);
+}, 30);
+
+add_action('wp_ajax_clp_save_edits', function () {
+    check_ajax_referer('clp_edit', 'nonce');
+    $id = absint($_POST['page'] ?? 0);
+    if (!$id || !current_user_can('edit_page', $id)) wp_send_json_error(null, 403);
+    $current = (array) get_post_meta($id, '_clp_edits', true);
+    if (!empty($_POST['undo'])) {
+        $prev = get_post_meta($id, '_clp_edits_prev', true);
+        update_post_meta($id, '_clp_edits', is_array($prev) ? $prev : []);
+        delete_post_meta($id, '_clp_edits_prev');
+    } else {
+        $in = json_decode(wp_unslash($_POST['edits'] ?? '{}'), true);
+        if (!is_array($in)) wp_send_json_error(null, 400);
+        update_post_meta($id, '_clp_edits_prev', $current);
+        $allowed = ['br' => [], 'strong' => [], 'em' => [], 'a' => ['href' => [], 'target' => [], 'rel' => []]];
+        foreach ($in as $k => $v) {
+            $k = sanitize_key($k);
+            $current[$k] = str_starts_with($k, 'img-') ? esc_url_raw($v) : wp_kses((string) $v, $allowed);
+        }
+        update_post_meta($id, '_clp_edits', $current);
+    }
+    wp_update_post(['ID' => $id]); // triggers the cache purge for this page
+    wp_send_json_success();
+});
