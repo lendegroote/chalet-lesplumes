@@ -420,3 +420,16 @@ span.flatpickr-weekday{color:var(--teal);font-weight:300;font-size:11px;text-tra
 .flatpickr-day.startRange+.endRange:not(:nth-child(7n+1)){box-shadow:-10px 0 0 var(--orange)}
 .flatpickr-day.flatpickr-disabled,.flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:rgba(0,15,15,.25)}
 .form input.flatpickr-input{cursor:pointer}
+
+/* Privacy page (Len 29 Nov) */
+.legal{padding:168px 0 96px;background:#fff}
+.legal .wrap{max-width:720px}
+.legal h1{font-size:44px;line-height:1.15}
+.legal__date{font-family:Montserrat,sans-serif;font-size:12px;color:var(--teal);margin:12px 0 48px}
+.legal h2{font-size:22px;line-height:1.3;margin:40px 0 12px}
+.legal p,.legal li{font-size:17px;line-height:1.75}
+.legal p+p{margin-top:12px}
+.legal ul{margin:8px 0 0 20px}
+.legal a{text-decoration:underline;text-decoration-color:var(--line-40);text-underline-offset:3px}
+.legal a:hover{text-decoration-color:var(--orange)}
+@media (max-width:820px){.legal{padding:48px 0 64px}.legal h1{font-size:34px}}

@@ -89,7 +89,7 @@
               <a href="#" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a>
               <a href="#" aria-label="Facebook"><img src="assets/facebook.svg" alt=""></a>
             </div>
-            <a href="#" class="privacy">Privacy Policy</a>
+            <a href="privacy.html" class="privacy">Privacy Policy</a>
           </div>
         </div>
       </footer>`;
