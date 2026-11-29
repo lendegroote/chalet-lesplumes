@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact | Chalet Les Plumes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&family=Inter:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261129c">
+</head>
+<body data-page="contact">
+
+<header class="ev-hero">
+  <div data-header data-variant="split"></div>
+  <div class="ph"><img src="assets/bedrijven.jpg" alt="Chalet Les Plumes vanuit de tuin"></div>
+  <div class="ev-hero__text">
+    <h1 class="split-words">Contact</h1>
+    <p class="reveal" style="--d:.25s">Vragen over een verblijf, een retreat of een bedrijfsevent? Laat een bericht achter, we komen zo snel mogelijk bij je terug.</p>
+    <ul class="meta reveal" style="--d:.35s">
+      <li><i data-icon="mail"></i><a href="mailto:welkom@lesplumes.be">welkom@lesplumes.be</a></li>
+      <li><i data-icon="pin"></i>Chiny, Gaume</li>
+      <li><i data-icon="external"></i><a href="https://www.airbnb.be/rooms/728986166377054024" target="_blank" rel="noopener">Particulieren boeken via Airbnb</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="section section--sand35">
+    <div class="wrap cta">
+      <div>
+        <h2 class="reveal">Stuur ons een bericht</h2>
+        <p class="reveal" style="--d:.08s">Vertel ons kort wat je plant en wanneer. We komen zo snel mogelijk bij je terug.</p>
+      </div>
+      <form class="form reveal" style="--d:.12s" onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Bedankt, we nemen contact op';">
+        <label>Naam<input required></label>
+        <label>E-mail<input type="email" required></label>
+        <label class="full">Onderwerp<select id="subject">
+          <option>Verblijf als particulier</option>
+          <option>Bedrijfsevent of teamdag</option>
+          <option>Retreat organiseren</option>
+          <option>Inschrijven voor een event</option>
+          <option>Andere vraag</option>
+        </select></label>
+        <label>Aantal personen<input type="number" min="1" max="14" placeholder="Max. 14"></label>
+        <label>Gewenste data<input placeholder="Bijvoorbeeld 12 tot 14 maart"></label>
+        <label class="full">Bericht<textarea id="msg"></textarea></label>
+        <button class="btn btn--orange" type="submit">Verstuur bericht</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+<script src="assets/js/data.js?v=20261129c"></script>
+<script src="assets/js/site.js?v=20261129c"></script>
+<script>
+  // Prefill when coming from an event page (contact.html?event=slug)
+  const slug = new URLSearchParams(location.search).get("event");
+  const ev = slug && (window.EVENTS || []).find((e) => e.slug === slug);
+  if (ev) {
+    document.getElementById("subject").value = "Inschrijven voor een event";
+    document.getElementById("msg").value = `Ik wil me graag inschrijven voor ${ev.title} (${ev.dates}).`;
+  }
+</script>
+</body>
+</html>
