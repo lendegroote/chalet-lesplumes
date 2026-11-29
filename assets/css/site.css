@@ -405,3 +405,18 @@ p{text-wrap:pretty}
 
 /* Sticky bar fix (Len 29 Nov): bar is injected inside .phero on subpages, keep hero wrap padding out of it */
 .bar .wrap,.phero .bar .wrap,.ev-hero .bar .wrap{padding:0;height:64px}
+
+/* Date range picker in house style (Len 29 Nov): no shadow, hairline, sand range, orange ends */
+.flatpickr-calendar{font-family:Montserrat,sans-serif;border:1px solid var(--line);border-radius:4px;box-shadow:none!important;padding:8px}
+.flatpickr-calendar:before,.flatpickr-calendar:after{display:none}
+.flatpickr-months .flatpickr-month,.flatpickr-current-month{color:var(--teal);font-family:Butler,Georgia,serif;font-weight:500}
+.flatpickr-current-month span.cur-month{font-weight:500}
+.flatpickr-months .flatpickr-prev-month:hover svg,.flatpickr-months .flatpickr-next-month:hover svg{fill:var(--orange)}
+span.flatpickr-weekday{color:var(--teal);font-weight:300;font-size:11px;text-transform:uppercase}
+.flatpickr-day{color:var(--ink);font-weight:300}
+.flatpickr-day.today{border-color:var(--line-40)}
+.flatpickr-day:hover,.flatpickr-day:focus,.flatpickr-day.inRange{background:var(--sand);border-color:var(--sand);box-shadow:-5px 0 0 var(--sand),5px 0 0 var(--sand)}
+.flatpickr-day.selected,.flatpickr-day.startRange,.flatpickr-day.endRange,.flatpickr-day.selected:hover,.flatpickr-day.startRange:hover,.flatpickr-day.endRange:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.flatpickr-day.startRange+.endRange:not(:nth-child(7n+1)){box-shadow:-10px 0 0 var(--orange)}
+.flatpickr-day.flatpickr-disabled,.flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:rgba(0,15,15,.25)}
+.form input.flatpickr-input{cursor:pointer}

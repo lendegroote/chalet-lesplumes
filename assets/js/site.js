@@ -389,3 +389,20 @@
     }
   }
 })();
+
+/* Date range picker on "Gewenste data" (flatpickr, Dutch). Falls back to a plain text field if the library did not load. */
+(function () {
+  if (!window.flatpickr) return;
+  document.querySelectorAll("[data-daterange]").forEach(function (el) {
+    flatpickr(el, {
+      mode: "range",
+      locale: "nl",
+      minDate: "today",
+      dateFormat: "Y-m-d",
+      altInput: true,
+      altFormat: "j M Y",
+      disableMobile: true,
+      showMonths: window.innerWidth > 820 ? 2 : 1
+    });
+  });
+})();

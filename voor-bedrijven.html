@@ -7,7 +7,8 @@
 <title>Voor bedrijven | Chalet Les Plumes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&family=Inter:wght@300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261129c">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261129d">
 </head>
 <body data-page="bedrijven">
 <header class="phero">
@@ -84,7 +85,7 @@
         <label>Organisatie<input></label>
         <label>E-mail<input type="email" required></label>
         <label>Aantal personen<select><option>1 tot 5</option><option>6 tot 10</option><option>11 tot 14</option></select></label>
-        <label class="full">Gewenste data<input placeholder="Bijvoorbeeld 12 tot 14 maart"></label>
+        <label class="full">Gewenste data<input data-daterange placeholder="Kies aankomst en vertrek" autocomplete="off"></label>
         <label class="full">Bericht<textarea></textarea></label>
         <button class="btn btn--orange" type="submit">Verstuur aanvraag</button>
       </form>
@@ -93,7 +94,9 @@
 </main>
 
 <div data-footer></div>
-<script src="assets/js/data.js?v=20261129c"></script>
-<script src="assets/js/site.js?v=20261129c"></script>
+<script src="assets/js/data.js?v=20261129d"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/nl.min.js"></script>
+<script src="assets/js/site.js?v=20261129d"></script>
 </body>
 </html>
