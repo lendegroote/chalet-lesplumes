@@ -54,6 +54,7 @@
           <ul class="nav__links">${links(true)}</ul>
           <a href="index.html" class="nav__logo"><img src="assets/logo.png" alt="Chalet Les Plumes"></a>
           <a href="contact.html" class="btn btn--orange nav__cta">Contact</a>
+          <button class="burger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
         </div>
       </nav>
       <div class="bar" aria-hidden="true">
@@ -61,8 +62,23 @@
           <a href="index.html"><img class="bar__logo" src="assets/logo.png" alt=""></a>
           <ul>${links(true)}</ul>
           <a href="contact.html" class="btn btn--orange">Contact</a>
+          <button class="burger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
         </div>
+      </div>
+      <div class="menu" id="menu" aria-hidden="true">
+        <ul>${links(false)}</ul>
+        <a href="contact.html" class="btn btn--orange">Contact</a>
       </div>`;
+    const menu = document.getElementById("menu");
+    const setMenu = (open) => {
+      document.body.classList.toggle("menu-open", open);
+      menu.setAttribute("aria-hidden", String(!open));
+      document.querySelectorAll(".burger").forEach((b) => { b.setAttribute("aria-expanded", String(open)); b.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen"); });
+    };
+    document.querySelectorAll(".burger").forEach((b) => b.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open"))));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+    addEventListener("resize", () => { if (innerWidth > 820) setMenu(false); });
   }
 
   const footer = $("[data-footer]");
