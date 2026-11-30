@@ -306,7 +306,7 @@ add_action('wp_ajax_clp_save_edits', function () {
         $in = json_decode(wp_unslash($_POST['edits'] ?? '{}'), true);
         if (!is_array($in)) wp_send_json_error(null, 400);
         update_post_meta($id, '_clp_edits_prev', $current);
-        $allowed = ['br' => [], 'strong' => [], 'em' => [], 'a' => ['href' => [], 'target' => [], 'rel' => []]];
+        $allowed = ['br' => [], 'strong' => [], 'em' => [], 'b' => [], 'i' => [], 'a' => ['href' => [], 'target' => [], 'rel' => []]];
         foreach ($in as $k => $v) {
             $k = sanitize_key($k);
             $current[$k] = str_starts_with($k, 'img-') ? esc_url_raw($v) : wp_kses((string) $v, $allowed);

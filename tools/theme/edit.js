@@ -6,8 +6,13 @@
   var editing = false, orig = new Map(), imgOrig = {}, bar;
 
   function isRich(el) { return RICH.test(el.tagName); }
+  function clean(html) {
+    // browsers write <b>/<i>/<div>; store <strong>/<em>/<br>
+    return html.replace(/<(\/?)b(\s[^>]*)?>/gi, "<$1strong>").replace(/<(\/?)i(\s[^>]*)?>/gi, "<$1em>")
+      .replace(/<div[^>]*>/gi, "<br>").replace(/<\/div>/gi, "").replace(/&nbsp;/g, " ").replace(/^(<br>)+|(<br>)+$/g, "").trim();
+  }
   function value(el) {
-    if (isRich(el)) return el.innerHTML.trim();
+    if (isRich(el)) return clean(el.innerHTML);
     return el.innerText.trim().replace(/\n+/g, "<br>");
   }
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
@@ -28,6 +33,8 @@
       if (!(k in imgOrig)) imgOrig[k] = img.getAttribute("src");
     });
     document.addEventListener("click", onClick, true);
+    document.addEventListener("keydown", onKey, true);
+    try { document.execCommand("styleWithCSS", false, false); } catch (x) {}
     showBar();
   }
 
@@ -36,6 +43,25 @@
     var img = e.target.closest && e.target.closest("[data-edit-img]");
     if (img) { e.preventDefault(); e.stopPropagation(); pick(img.dataset.editImg); return; }
     if (e.target.closest && e.target.closest("a")) e.preventDefault(); // no navigating while editing
+  }
+
+  // Cmd/Ctrl+B bold, +I italic, +K link: only in paragraphs, quotes and list items (titles and buttons stay plain)
+  function onKey(e) {
+    if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+    var k = e.key.toLowerCase();
+    if (k !== "b" && k !== "i" && k !== "k") return;
+    var el = e.target.closest && e.target.closest("[data-edit]");
+    if (!el) return;
+    e.preventDefault();
+    if (!isRich(el)) return;
+    if (k === "b") document.execCommand("bold");
+    if (k === "i") document.execCommand("italic");
+    if (k === "k") {
+      var url = prompt("Link (laat leeg om de link te verwijderen):", "https://");
+      if (url === null) return;
+      if (url === "" || url === "https://") document.execCommand("unlink");
+      else document.execCommand("createLink", false, url);
+    }
   }
 
   function pick(key) {
@@ -51,7 +77,7 @@
   function showBar() {
     bar = document.createElement("div");
     bar.className = "clp-editbar";
-    bar.innerHTML = '<span>Je bewerkt deze pagina. Klik op een tekst om te typen, of op een foto om ze te vervangen.</span>' +
+    bar.innerHTML = '<span>Je bewerkt deze pagina. Klik op een tekst om te typen, of op een foto om ze te vervangen. In gewone tekst: ⌘B vet, ⌘I schuin, ⌘K link.</span>' +
       (CLP_EDIT.hasPrev ? '<button type="button" data-a="undo">Vorige versie terugzetten</button>' : "") +
       '<button type="button" data-a="cancel">Annuleren</button><button type="button" data-a="save" class="is-primary">Opslaan</button>';
     bar.addEventListener("click", function (e) {
