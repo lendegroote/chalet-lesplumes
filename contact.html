@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&family=Inter:wght@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
-<link rel="stylesheet" href="assets/css/site.css?v=20261220a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261220b">
 </head>
 <body data-page="contact">
 
-<header class="ev-hero">
+<header class="ev-hero ev-hero--contact">
   <div data-header data-variant="split"></div>
   <div class="ph"><img src="assets/fotos-dec2026/11-chalet-lichtjes-avond.jpg" alt="Chalet Les Plumes met lichtjes 's avonds"></div>
   <div class="ev-hero__text">
@@ -23,41 +23,31 @@
       <li><i data-icon="pin"></i>Chiny, Gaume</li>
       <li><i data-icon="right"></i><a href="#bericht" data-i18n="contact.direct">Particulieren boeken rechtstreeks via dit formulier</a></li>
     </ul>
+    <form class="form reveal" id="bericht" style="--d:.45s" onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Bedankt, we nemen contact op';">
+      <label>Naam<input required></label>
+      <label>E-mail<input type="email" required></label>
+      <label class="full">Onderwerp<select id="subject">
+        <option>Verblijf als particulier</option>
+        <option>Bedrijfsevent of teamdag</option>
+        <option>Retreat organiseren</option>
+        <option>Inschrijven voor een event</option>
+        <option>Andere vraag</option>
+      </select></label>
+      <label>Aantal personen<input type="number" min="1" max="14" placeholder="Max. 14"></label>
+      <label>Gewenste data<input data-daterange placeholder="Kies aankomst en vertrek" autocomplete="off"></label>
+      <label class="full">Bericht<textarea id="msg"></textarea></label>
+      <button class="btn btn--orange" type="submit">Verstuur bericht</button>
+    </form>
   </div>
 </header>
 
-<main>
-  <section class="section section--sand35" id="bericht">
-    <div class="wrap cta">
-      <div>
-        <h2 class="reveal">Stuur ons een bericht</h2>
-        <p class="reveal" style="--d:.08s">Vertel ons kort wat je plant en wanneer. We komen zo snel mogelijk bij je terug.</p>
-      </div>
-      <form class="form reveal" style="--d:.12s" onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Bedankt, we nemen contact op';">
-        <label>Naam<input required></label>
-        <label>E-mail<input type="email" required></label>
-        <label class="full">Onderwerp<select id="subject">
-          <option>Verblijf als particulier</option>
-          <option>Bedrijfsevent of teamdag</option>
-          <option>Retreat organiseren</option>
-          <option>Inschrijven voor een event</option>
-          <option>Andere vraag</option>
-        </select></label>
-        <label>Aantal personen<input type="number" min="1" max="14" placeholder="Max. 14"></label>
-        <label>Gewenste data<input data-daterange placeholder="Kies aankomst en vertrek" autocomplete="off"></label>
-        <label class="full">Bericht<textarea id="msg"></textarea></label>
-        <button class="btn btn--orange" type="submit">Verstuur bericht</button>
-      </form>
-    </div>
-  </section>
-</main>
 
 <div data-footer></div>
-<script src="assets/js/i18n.js?v=20261220a"></script>
-<script src="assets/js/data.js?v=20261220a"></script>
+<script src="assets/js/i18n.js?v=20261220b"></script>
+<script src="assets/js/data.js?v=20261220b"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/nl.min.js"></script>
-<script src="assets/js/site.js?v=20261220a"></script>
+<script src="assets/js/site.js?v=20261220b"></script>
 <script>
   // Prefill when coming from an event page (contact.html?event=slug)
   const slug = new URLSearchParams(location.search).get("event");

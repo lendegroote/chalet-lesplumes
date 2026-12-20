@@ -12,7 +12,9 @@
   const T = {
     "nav.home": { nl: "Home", fr: "Accueil", en: "Home", de: "Startseite" },
     "nav.bedrijven": { nl: "Voor bedrijven", fr: "Entreprises", en: "For businesses", de: "Für Unternehmen" },
-    "nav.particulieren": { nl: "Particulieren", fr: "Particuliers", en: "Private stays", de: "Privatgäste" },
+    "nav.particulieren": { nl: "Voor particulieren", fr: "Particuliers", en: "Private stays", de: "Privatgäste" },
+    "nav.plan": { nl: "Plan je bezoek", fr: "Planifier votre séjour", en: "Plan your stay", de: "Aufenthalt planen" },
+    "nav.regio": { nl: "De regio", fr: "La région", en: "The region", de: "Die Region" },
     "nav.huis": { nl: "Het huis", fr: "La maison", en: "The house", de: "Das Haus" },
     "nav.contact": { nl: "Contact", fr: "Contact", en: "Contact", de: "Kontakt" },
 
@@ -58,6 +60,8 @@
       en: "Questions about a stay, a retreat or a company event? Leave a message and we will get back to you as soon as possible.",
       de: "Fragen zu einem Aufenthalt, einem Retreat oder einer Firmenveranstaltung? Hinterlassen Sie eine Nachricht, wir melden uns so schnell wie möglich."
     },
+    "regio.h1": { fr: "Découvrez la Gaume", en: "Discover the Gaume", de: "Entdecken Sie die Gaume" },
+    "regio.p": { fr: "Forêts et rivières, jolis villages et saveurs locales.", en: "Forests and rivers, charming villages and local flavours.", de: "Wälder und Flusslandschaften, schöne Dörfer und regionale Genüsse." },
     "contact.direct": { fr: "Les particuliers réservent directement via ce formulaire", en: "Private guests book directly through this form", de: "Privatgäste buchen direkt über dieses Formular" }
   };
 

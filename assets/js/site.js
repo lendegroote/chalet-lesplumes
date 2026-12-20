@@ -30,6 +30,11 @@
     mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     chevL: '<path d="m15 18-6-6 6-6"/>',
     chevR: '<path d="m9 18 6-6-6-6"/>',
+    chevD: '<path d="m6 9 6 6 6-6"/>',
+    trees: '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+    landmark: '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+    download: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
     tent: '<path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/>',
     globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
     bath: '<path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>'
@@ -40,17 +45,27 @@
   /* ---------- Header + footer ---------- */
   const t = window.lpT || ((k, f) => f);
   const LANG = window.LP_LANG || "nl";
+  /* Menu (Len 20 Dec): Home, "Plan je bezoek" dropdown (bedrijven, particulieren), Het huis, De regio */
   const PAGES = [
     ["home", "index.html", t("nav.home", "Home")],
     ["bedrijven", "voor-bedrijven.html", t("nav.bedrijven", "Voor bedrijven")],
-    ["particulieren", "particulieren.html", t("nav.particulieren", "Particulieren")],
-    ["huis", "het-huis.html", t("nav.huis", "Het huis")]
+    ["particulieren", "particulieren.html", t("nav.particulieren", "Voor particulieren")],
+    ["huis", "het-huis.html", t("nav.huis", "Het huis")],
+    ["regio", "de-regio.html", t("nav.regio", "De regio")]
   ].map(([k, href, L]) => [k, href, L.toUpperCase(), L]);
+  const PLAN = t("nav.plan", "Plan je bezoek");
+  const SUB = ["bedrijven", "particulieren"];
   const CONTACT = t("nav.contact", "Contact");
   /* Language switch (Len 18 Dec): NL FR EN DE, active one orange with underline */
   const langSwitch = (cls) => `<div class="lang ${cls}" role="group" aria-label="Taal">${icon("globe", "icon lang__globe")}${(window.LP_LANGS || ["nl", "fr", "en", "de"]).map((l) => `<button type="button" data-lang="${l}"${l === LANG ? ' aria-current="true"' : ""}>${l.toUpperCase()}</button>`).join("")}</div>`;
   const cur = document.body.dataset.page || "";
-  const links = (upper) => PAGES.map(([k, href, U, L]) => `<li><a href="${href}"${k === cur ? ' aria-current="page"' : ""}>${upper ? U : L}</a></li>`).join("");
+  const item = ([k, href, U, L], upper) => `<li><a href="${href}"${k === cur ? ' aria-current="page"' : ""}>${upper ? U : L}</a></li>`;
+  const flat = () => PAGES.map((x) => item(x, false)).join("");
+  const links = (upper) => {
+    const sub = PAGES.filter((x) => SUB.includes(x[0]));
+    const drop = `<li class="dd${SUB.includes(cur) ? " is-cur" : ""}"><button type="button" class="dd__btn" aria-expanded="false">${upper ? PLAN.toUpperCase() : PLAN}${icon("chevD", "icon dd__chev")}</button><ul class="dd__menu">${sub.map((x) => item(x, upper)).join("")}</ul></li>`;
+    return PAGES.filter((x) => !SUB.includes(x[0])).map((x, i) => (i === 1 ? drop : "") + item(x, upper)).join("");
+  };
 
   const header = $("[data-header]");
   if (header) {
@@ -79,6 +94,14 @@
         <a href="contact.html" class="btn btn--orange">${CONTACT}</a>
         ${langSwitch("menu__lang")}
       </div>`;
+    /* Dropdown: opens on hover (desktop) and on click/tap (keyboard, touch, mobile menu) */
+    document.querySelectorAll(".dd__btn").forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const li = b.parentElement, open = !li.classList.contains("is-open");
+      document.querySelectorAll(".dd.is-open").forEach((x) => { x.classList.remove("is-open"); x.querySelector(".dd__btn").setAttribute("aria-expanded", "false"); });
+      li.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open));
+    }));
+    document.addEventListener("click", () => document.querySelectorAll(".nav .dd.is-open, .bar .dd.is-open").forEach((x) => x.classList.remove("is-open")));
     document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== LANG && window.lpSetLang) window.lpSetLang(b.dataset.lang); }));
     /* Keep the switch 24px left of the Contact button, whatever its width */
     const placeLang = () => {
@@ -112,7 +135,7 @@
             </div>
             <div class="reveal" style="--d:.1s">
               <h4>MENU</h4>
-              <ul>${links(false)}<li><a href="contact.html"${cur === "contact" ? ' aria-current="page"' : ""}>${CONTACT}</a></li></ul>
+              <ul>${flat()}<li><a href="contact.html"${cur === "contact" ? ' aria-current="page"' : ""}>${CONTACT}</a></li></ul>
             </div>
             <div class="reveal" style="--d:.2s">
               <h4>Contact</h4>
@@ -234,10 +257,10 @@
         <div class="ph"><img src="${e.image}" alt=""></div>
         <div class="ev-hero__text">
           <a href="events.html" class="back reveal">${icon("left")}Alle events</a>
-          <span class="status reveal" style="--d:.05s">${past ? "Afgelopen" : e.type}</span>
           <h1 class="split-words">${e.title}</h1>
           <p class="reveal" style="--d:.25s">${e.short}</p>
           <ul class="meta reveal" style="--d:.35s">
+            <li>${icon("tag")}${past ? `${e.type}, afgelopen` : e.type}</li>
             <li>${icon("calendar")}${e.dates}</li>
             <li>${icon("users")}${e.spots}</li>
             <li>${icon("pin")}Chalet Les Plumes, Chiny (Gaume)</li>
@@ -277,7 +300,7 @@
       <section class="section section--sand">
         <div class="wrap">
           <div class="section-head"><div><h2 class="reveal">${past ? "Herinneringen" : "Sfeer"}</h2><p class="reveal">Een plek om te landen. Om stil te worden. Of net samen te komen.</p></div></div>
-          <div class="ev-gallery">${e.photos.map((p, i) => `<div class="ph reveal reveal-img" style="--d:${i * 0.1}s"><img src="${p}" alt=""></div>`).join("")}</div>
+          <div class="ev-gallery reveal">${e.photos.map((p) => `<div class="ph"><img src="${p}" alt=""></div>`).join("")}</div>
         </div>
       </section>
 
@@ -359,19 +382,21 @@
 
   /* ---------- Lightbox: click any photo to open, browse within its section ---------- */
   (function () {
-    const SEL = ".marquee figure, .mosaic .ph, .ev-gallery .ph";
+    const SEL = ".marquee figure, .mosaic .ph, .ev-gallery .ph, .space .ph, .split .media, .sauna .ph";
     const lb = document.createElement("div");
     lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
-    lb.innerHTML = `<img class="lb__img" alt=""><button class="lb__close" aria-label="Sluiten">${icon("x")}</button><button class="lb__prev" aria-label="Vorige">${icon("chevL")}</button><button class="lb__next" aria-label="Volgende">${icon("chevR")}</button><div class="lb__count"></div>`;
+    lb.innerHTML = `<img class="lb__img" alt=""><button class="lb__close" aria-label="Sluiten">${icon("x")}</button><button class="lb__prev" aria-label="Vorige">${icon("chevL")}</button><button class="lb__next" aria-label="Volgende">${icon("chevR")}</button><div class="lb__count"></div><div class="lb__cap"></div>`;
     document.body.appendChild(lb);
-    const im = $(".lb__img", lb), cnt = $(".lb__count", lb);
+    const im = $(".lb__img", lb), cnt = $(".lb__count", lb), cap = $(".lb__cap", lb);
+    let caps = {};
     let list = [], i = 0, last = null;
-    const srcOf = (el) => { const img = el.matches(".mem__img") ? $("img.is-on", el) || $("img", el) : $("img:not(.corner)", el); return img && img.currentSrc || img && img.src; };
+    const srcOf = (el) => { const img = el.matches(".mem__img, [data-slides]") ? $("img.is-on", el) || $("img", el) : $("img:not(.corner)", el); return img && img.currentSrc || img && img.src; };
     function groupFor(el) {
       const sec = el.closest("section, header, .floors, .mem") || document.body;
-      if (el.matches(".mem__img")) return $$("img", el).map((n) => n.src);
+      if (el.matches(".mem__img, [data-slides]")) return $$("img", el).map((n) => n.src);
       const seen = new Set();
-      return $$(SEL, sec).filter((n) => !n.matches(".mem__img")).map(srcOf).filter((s) => s && !seen.has(s) && seen.add(s));
+      caps = {};
+      return $$(SEL, sec).filter((n) => !n.matches(".mem__img")).map((n) => { const s = srcOf(n); const a = n.closest(".space") && $("img", n).alt; if (s && a) caps[s] = a; return s; }).filter((s) => s && !seen.has(s) && seen.add(s));
     }
     function show(k) {
       i = (k + list.length) % list.length;
@@ -379,6 +404,7 @@
       const src = list[i];
       const pre = new Image(); pre.onload = () => { im.src = src; requestAnimationFrame(() => im.classList.add("is-on")); }; pre.src = src;
       cnt.textContent = list.length > 1 ? `${i + 1} / ${list.length}` : "";
+      cap.textContent = caps[src] || "";
       $(".lb__prev", lb).style.display = $(".lb__next", lb).style.display = list.length > 1 ? "" : "none";
     }
     function open(el) {
@@ -406,6 +432,28 @@
     lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
   })();
+
+  /* ---------- Photo slideshow (sauna): crossfade every 5s, arrows, pause on hover (Len 20 Dec) ---------- */
+  $$("[data-slides]").forEach((box) => {
+    const imgs = $$("img", box), cnt = $(".slides__count", box);
+    if (imgs.length < 2) return;
+    let k = 0, timer = null;
+    const go = (n) => {
+      imgs[k].classList.remove("is-on");
+      k = (n + imgs.length) % imgs.length;
+      imgs[k].classList.add("is-on");
+      if (cnt) cnt.textContent = `${k + 1} / ${imgs.length}`;
+    };
+    const play = () => { if (reduce) return; clearInterval(timer); timer = setInterval(() => go(k + 1), 5000); };
+    $(".slides__prev", box).addEventListener("click", () => { go(k - 1); play(); });
+    $(".slides__next", box).addEventListener("click", () => { go(k + 1); play(); });
+    box.addEventListener("mouseenter", () => clearInterval(timer));
+    box.addEventListener("mouseleave", play);
+    let x0 = null;
+    box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(k + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
+    play();
+  });
 
   /* ---------- Sticky bar after the hero ---------- */
   const bar = $(".bar");

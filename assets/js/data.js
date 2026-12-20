@@ -90,6 +90,19 @@ window.EVENTS = [
     intro: "Een weekend schilderen, wandelen en schrijven in de Gaume.",
     body: ["Zonder druk en zonder ervaring nodig, met 's avonds de vuurplaats in de tuin."],
     program: []
+  },
+  {
+    slug: "winter-retreat-2026",
+    status: "past",
+    title: "Winterretreat aan de Semois",
+    dates: "13 – 15 februari 2026",
+    short: "Een weekend yoga, wandelen langs de Semois en opwarmen in de sauna, met lange avonden bij de kachel.",
+    image: "assets/fotos-dec2026/13-sauna-rustruimte.jpg",
+    photos: ["assets/fotos-dec2026/13-sauna-rustruimte.jpg", "assets/fotos-dec2026/08-zwanen-op-de-semois.jpg", "assets/fotos-dec2026/07-vuurplaats-bij-avondlicht.jpg"],
+    type: "Retreat", spots: "Max. 14 deelnemers", price: "", host: null,
+    intro: "Een weekend yoga, wandelen en sauna in de winterse Gaume.",
+    body: ["Overdag de natuur in langs de Semois, 's avonds warm binnen bij de kachel of in de sauna."],
+    program: []
   }
 ];
 

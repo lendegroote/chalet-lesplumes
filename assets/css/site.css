@@ -119,7 +119,7 @@ p{text-wrap:pretty}
 .marquee{padding:30px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .marquee__track{display:flex;gap:40px;width:max-content;animation:marquee 60s linear infinite}
 .marquee:hover .marquee__track{animation-play-state:paused}
-@keyframes marquee{to{transform:translateX(calc(-50% - 20px))}}
+@keyframes marquee{to{transform:translateX(calc(-50% - 4px))}}
 .marquee figure{flex:0 0 310px;height:224px;position:relative}
 .marquee figure .ph{width:100%;height:100%;overflow:hidden}
 .marquee figure .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
@@ -486,3 +486,199 @@ body.menu-open .menu li:nth-child(4) a{transition-delay:.15s}
 .menu__lang{margin-top:32px;font-size:14px;gap:16px}
 @media (max-width:820px){.nav__lang,.bar__lang{display:none}}
 .hero__img img{position:absolute;inset:0} /* fill the hero half so object-position works (Len 20 Dec) */
+
+/* Secondary action as text link next to a button (Len 20 Dec): underlined, arrow nudges on hover */
+.gallery__ctas{align-items:center}
+.textlink{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--line-40);transition:text-decoration-color .3s}
+.textlink .icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .4s var(--ease-out)}
+.textlink:hover{text-decoration-color:currentColor}
+.textlink:hover .icon{transform:translateX(4px)}
+
+/* Memories: feature card and list same height (Len 20 Dec, 4 items) */
+.mem{align-items:stretch}
+.mem__feature{display:flex;flex-direction:column}
+.mem__card{flex:1;justify-content:center}
+.mem__list{display:flex;flex-direction:column}
+.mem__item{flex:1}
+
+/* Contact = one screen (Len 20 Dec): photo left, text + form right, compact */
+.ev-hero--contact{min-height:100vh}
+.ev-hero--contact .ev-hero__text{padding:128px 68px 48px;justify-content:center;max-width:640px}
+.ev-hero--contact h1{font-size:36px;margin-bottom:10px}
+.ev-hero--contact .ev-hero__text>p{font-size:15px;line-height:1.6}
+.ev-hero--contact .meta{margin-top:20px}
+.ev-hero--contact .meta li{padding:8px 0;font-size:14px}
+.ev-hero--contact .form{margin-top:28px;gap:12px}
+.ev-hero--contact .form input,.ev-hero--contact .form select,.ev-hero--contact .form textarea{padding:9px 12px;font-size:15px}
+.ev-hero--contact .form textarea{min-height:88px}
+@media (max-width:820px){.ev-hero--contact{min-height:0}.ev-hero--contact .ev-hero__text{padding:40px 16px 48px}}
+.ev-hero--contact .ev-hero__text{padding:112px 68px 40px}
+.ev-hero--contact .meta{margin-top:16px}
+.ev-hero--contact .meta li{padding:6px 0}
+.ev-hero--contact .form{margin-top:20px}
+.ev-hero--contact .form textarea{min-height:72px}
+
+/* Gap rule (Len 20 Dec): 8px between cards and photos everywhere */
+.cards,.mem,.mosaic,.ev-gallery,.spaces,.marquee__track{gap:8px}
+/* Contact: compact on a laptop, airy from 1000px screen height (Len 20 Dec) */
+@media (min-height:1000px) and (min-width:821px){
+  .ev-hero--contact h1{font-size:48px;margin-bottom:20px}
+  .ev-hero--contact .ev-hero__text>p{font-size:17px}
+  .ev-hero--contact .meta{margin-top:40px}
+  .ev-hero--contact .meta li{padding:14px 0;font-size:15px}
+  .ev-hero--contact .form{margin-top:56px;gap:24px}
+  .ev-hero--contact .form label{gap:10px}
+  .ev-hero--contact .form input,.ev-hero--contact .form select,.ev-hero--contact .form textarea{padding:14px 14px;font-size:16px}
+  .ev-hero--contact .form textarea{min-height:160px}
+  .ev-hero--contact .form .btn{margin-top:8px}
+}
+/* Sticky bar with language switch: logo left, menu centred, language + Contact right (fix 20 Dec) */
+.bar .wrap{gap:24px}
+.bar ul{flex:1;justify-content:center}
+.bar__lang{margin:0}
+@media (max-width:1100px){.bar__lang{display:none}}
+/* Medium screens (821-1180px): nav in one row so logo, menu, language and Contact never overlap (fix 20 Dec) */
+@media (min-width:821px) and (max-width:1180px){
+  .nav .wrap{display:flex;align-items:center;gap:24px}
+  .nav__logo,.nav__links,.nav__cta,.nav__lang{position:static!important;transform:none!important}
+  .nav__logo{order:0;flex:none;width:46px}
+  .nav__links{order:1;flex:1;gap:18px}
+  .nav__lang{order:2}
+  .nav__cta{order:3;flex:none}
+}
+/* Spacing rule (Len 20 Dec): 8px between cards and photos, more room between sections */
+.intro,.retreats,.gallery,.memories,.section{padding-top:128px;padding-bottom:128px}
+.split + .split{margin-top:96px}
+@media (max-width:820px){.intro,.retreats,.gallery,.memories,.section{padding-top:72px;padding-bottom:72px}.split + .split{margin-top:56px}}
+.marquee figure:hover .corner{opacity:0;transform:none} /* no corner brackets on hover (Len 20 Dec) */
+/* Filters as text tabs in the style of the menu, no pills (Len 20 Dec) */
+.filter{display:flex;gap:28px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:0}
+.filter button{background:none!important;border:0!important;border-radius:0!important;padding:0 0 12px!important;font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);opacity:.7;position:relative;cursor:pointer;transition:opacity .3s}
+.filter button span{font-size:11px;color:var(--rust);margin-left:4px;opacity:.8}
+.filter button:hover{opacity:1}
+.filter button.is-on{opacity:1}
+.filter button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#a52a2a;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+.filter button.is-on::after{transform:scaleX(1)}
+/* Lightbox on more photos + room name caption (Len 20 Dec) */
+.space .ph,.split .media,.sauna .ph{cursor:zoom-in}
+.space .ph{overflow:hidden}
+.space .ph img{transition:transform 1.2s var(--ease-out)}
+.space .ph:hover img{transform:scale(1.04)}
+.lb__cap{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-family:Butler,Georgia,serif;font-size:18px;color:#f7f3ed}
+.lb__cap:empty{display:none}
+
+/* Sauna block in brand rust instead of dark teal (Len 20 Dec) */
+.sauna{background:var(--rust)}
+/* Select fields: own Lucide chevron, same size and type as the other fields (Len 20 Dec) */
+.form select{-webkit-appearance:none;appearance:none;padding-right:40px;line-height:1.5;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a431f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.form input,.form select{height:48px}
+.ev-hero--contact .form input,.ev-hero--contact .form select{height:42px}
+@media (min-height:1000px) and (min-width:821px){.ev-hero--contact .form input,.ev-hero--contact .form select{height:50px}}
+
+/* "Plan je bezoek" dropdown (Len 20 Dec) */
+.dd{position:relative}
+.dd__btn{display:flex;align-items:center;gap:4px;font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0 0 1px;cursor:pointer;position:relative}
+.dd__chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .35s var(--ease-out)}
+.dd__btn::after{content:"";position:absolute;left:0;right:16px;bottom:0;height:1px;background:#a52a2a;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+.dd.is-cur>.dd__btn::after,.dd:hover>.dd__btn::after{transform:scaleX(1)}
+.nav--light .dd__btn::after,.nav--split .dd__btn::after{background:#a52a2a}
+.nav:not(.nav--light):not(.nav--split) .dd__btn::after{background:#fff}
+.nav .dd__menu,.bar .dd__menu{position:absolute;top:100%;left:-16px;margin-top:12px;min-width:200px;list-style:none;display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .25s var(--ease),transform .3s var(--ease-out),visibility 0s .25s;z-index:40}
+.nav .dd__menu::before,.bar .dd__menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav .dd__menu a,.bar .dd__menu a{display:block;padding:10px 16px;color:var(--teal);white-space:nowrap}
+.nav .dd__menu a::after,.bar .dd__menu a::after{display:none}
+.nav .dd__menu a:hover,.bar .dd__menu a:hover,.dd__menu a[aria-current]{background:var(--sand)}
+.dd:hover>.dd__menu,.dd:focus-within>.dd__menu,.dd.is-open>.dd__menu{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .3s var(--ease-out)}
+.dd:hover .dd__chev,.dd.is-open .dd__chev{transform:rotate(180deg)}
+.bar .dd__btn{font-size:12px}
+/* Mobile menu: dropdown items always visible, indented under the label */
+.menu .dd__btn{font-family:Butler,Georgia,serif;font-weight:300;font-size:34px;line-height:1.15;color:var(--ink);padding:0;cursor:default}
+.menu .dd__btn::after,.menu .dd__chev{display:none}
+.menu .dd__menu{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-left:20px}
+.menu .dd__menu a{font-size:24px}
+
+/* Dropdown v2 (Len 20 Dec: "super smooth"): no box/border, no block hover, nav-style underline, eased fade + stagger, close delay */
+.nav .dd__menu,.bar .dd__menu{left:-24px;margin-top:16px;min-width:0;width:max-content;gap:14px;padding:20px 24px 22px;background:var(--sand);border:0;border-radius:2px;transform:translateY(-6px);
+  transition:opacity .35s var(--ease) .12s,transform .5s var(--ease-out) .12s,visibility 0s .47s}
+.bar .dd__menu{background:#fff}
+.nav .dd__menu::before,.bar .dd__menu::before{top:-18px;height:18px}
+.nav .dd__menu a,.bar .dd__menu a{display:inline-block;padding:0 0 2px;position:relative;color:var(--teal);opacity:0;transform:translateY(-4px);transition:opacity .3s var(--ease),transform .45s var(--ease-out),color .3s}
+.nav .dd__menu a::after,.bar .dd__menu a::after{display:block;content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#a52a2a;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+.nav .dd__menu a:hover,.bar .dd__menu a:hover,.nav .dd__menu a[aria-current],.bar .dd__menu a[aria-current]{background:none}
+.nav .dd__menu a:hover::after,.bar .dd__menu a:hover::after,.dd__menu a[aria-current]::after{transform:scaleX(1)}
+.dd:hover>.dd__menu,.dd:focus-within>.dd__menu,.dd.is-open>.dd__menu{transition:opacity .35s var(--ease),transform .5s var(--ease-out),visibility 0s}
+.dd:hover>.dd__menu a,.dd:focus-within>.dd__menu a,.dd.is-open>.dd__menu a{opacity:1;transform:none}
+.dd:hover>.dd__menu li:nth-child(1) a,.dd.is-open>.dd__menu li:nth-child(1) a{transition-delay:.05s}
+.dd:hover>.dd__menu li:nth-child(2) a,.dd.is-open>.dd__menu li:nth-child(2) a{transition-delay:.1s}
+.dd__chev{transition:transform .5s var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.dd__menu,.dd__menu a{transition:none!important}}
+
+/* Sauna slideshow (Len 20 Dec): crossfade, arrows + counter bottom right of the photo */
+.sauna__slides{position:relative;overflow:hidden}
+.sauna__slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.4s var(--ease),transform 6s linear}
+.sauna__slides img.is-on{opacity:1;transform:scale(1)}
+.slides__ui{position:absolute;right:24px;bottom:24px;display:flex;align-items:center;gap:8px;z-index:2}
+.slides__count{font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;color:#f7f3ed;margin-right:8px;font-variant-numeric:tabular-nums}
+.slides__ui button{width:44px;height:44px;display:grid;place-items:center;background:rgba(0,15,15,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(247,243,237,.45);border-radius:2px;color:#f7f3ed;cursor:pointer;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.slides__ui button:hover{background:rgba(0,15,15,.5);border-color:#f7f3ed}
+.slides__ui svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media (prefers-reduced-motion:reduce){.sauna__slides img{transition:none;transform:none}}
+.slides__count{height:44px;display:grid;place-items:center;padding:0 14px;margin-right:0;background:rgba(0,15,15,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:2px}
+
+/* De regio (Len 20 Dec): content from Veerle's travel guide, site style */
+.rg-pad{padding-top:0!important;background:var(--sand-35)}
+.rg-h{font-size:32px;line-height:1.2;margin-bottom:16px}
+.rg-sec .split p{margin-bottom:0;font-size:17px;line-height:1.7}
+.rg-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px;margin-top:64px}
+.rg-list--4{grid-template-columns:repeat(4,1fr);gap:0 32px;margin-top:0}
+.rg-item{border-top:1px solid var(--line);padding:28px 0 40px;display:flex;flex-direction:column;gap:10px}
+.rg-list--4 .rg-item{border-top-color:var(--rust)}
+.rg-item h3{font-size:22px;line-height:1.2}
+.rg-item p{font-size:16px;line-height:1.6;color:#222}
+.rg-note{font-size:14px!important;color:#555!important}
+.rg-link{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);padding-bottom:2px;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .45s var(--ease-out)}
+.rg-link:hover{background-size:100% 1px}
+.rg-link svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5}
+.rg-tip{margin-top:56px;padding:48px 0 0;border-top:1px solid var(--line);max-width:634px;margin-left:auto;margin-right:auto;text-align:center}
+.rg-tip__label{font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.rg-tip h3{font-size:28px;line-height:1.2;margin:12px 0 14px}
+.rg-tip p{font-size:17px;line-height:1.7}
+.rg-taste{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.rg-taste>div>p{font-size:17px;line-height:1.7}
+.rg-more{margin-top:40px}
+.rg-more h3{font-size:20px;margin:24px 0 6px}
+.rg-more p{font-size:16px;line-height:1.6;color:#222}
+.rg-table{list-style:none;border-top:1px solid var(--line)}
+.rg-table li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rg-table strong{font-weight:400;font-size:24px;line-height:1.2}
+.rg-table span{font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-align:right}
+.rg-dl{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.rg-dl>span{font-size:14px;color:#555}
+.rg-dl .textlink{margin-top:12px}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;margin-right:8px;vertical-align:-3px}
+.lead .btn{margin-top:32px}
+.rg-credits{margin-top:96px;font-size:12px;line-height:1.6;color:#777;max-width:760px}
+.rg-credits a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:980px){.rg-list--4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.rg-list,.rg-list--4,.rg-taste{grid-template-columns:1fr;gap:0}.rg-taste{gap:48px}.rg-list{margin-top:40px}.rg-h{font-size:26px}}
+
+/* Event detail hero: same height for every event (Len 20 Dec). Photo half keeps ~5:3 (88px nav + 30vw), never lower than the text needs */
+.ev-hero:not(.ev-hero--contact){min-height:0;height:max(640px,calc(88px + 30vw))}
+.ev-hero:not(.ev-hero--contact) .ev-hero__text{padding:120px 68px 48px;justify-content:center}
+@media (max-width:820px){.ev-hero:not(.ev-hero--contact){height:auto}.ev-hero:not(.ev-hero--contact) .ev-hero__text{padding:40px 16px 48px}}
+.rg-foot{padding:0 0 64px}
+.rg-foot .rg-credits{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+/* Restaurant rows link out (Len 20 Dec) */
+.rg-table li{padding:0;display:block}
+.rg-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;color:inherit}
+.rg-row span{display:inline-flex;align-items:center;gap:6px}
+.rg-row span svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;transform:translate(-2px,2px);opacity:.6;transition:transform .45s var(--ease-out),opacity .3s}
+a.rg-row strong{background:linear-gradient(currentColor,currentColor) left 100%/0 1px no-repeat;transition:background-size .45s var(--ease-out),color .3s}
+a.rg-row:hover strong{background-size:100% 1px;color:var(--rust)}
+a.rg-row:hover span svg{transform:none;opacity:1}
+/* Generic slideshow (tent on Voor bedrijven), same as sauna (Len 20 Dec) */
+.slides{position:relative;overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.4s var(--ease),transform 6s linear}
+.slides img.is-on{opacity:1;transform:scale(1)}
+.split .slides .slides__ui{right:16px;bottom:16px}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none;transform:none}}
