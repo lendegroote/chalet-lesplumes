@@ -471,3 +471,17 @@ body.menu-open .menu li:nth-child(4) a{transition-delay:.15s}
 }
 .phero .nav .wrap{padding-bottom:0}
 @media (max-width:820px){body.menu-open .nav{visibility:hidden}}
+
+/* Language switch NL FR EN DE (Len 18 Dec): globe + codes left of Contact, active orange with underline */
+.lang{display:flex;align-items:center;gap:12px;font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:20px;color:var(--teal)}
+.lang__globe{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;margin-right:2px}
+.lang button{font:inherit;color:inherit;background:none;border:0;padding:0 0 1px;cursor:pointer;opacity:.7;position:relative;transition:opacity .3s}
+.lang button:hover{opacity:1}
+.lang button[aria-current]{opacity:1;color:var(--orange)}
+.lang button[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor}
+.nav__lang{position:absolute;transform:translateY(-50%)}
+.nav:not(.nav--light):not(.nav--split) .nav__lang{color:#fff}
+.bar__lang{margin-left:auto;margin-right:24px}
+.bar ul{margin-right:0}
+.menu__lang{margin-top:32px;font-size:14px;gap:16px}
+@media (max-width:820px){.nav__lang,.bar__lang{display:none}}

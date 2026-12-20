@@ -30,18 +30,25 @@
     mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     chevL: '<path d="m15 18-6-6 6-6"/>',
     chevR: '<path d="m9 18 6-6-6-6"/>',
+    tent: '<path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
     bath: '<path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>'
   };
   const icon = (n, cls = "icon") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n] || ""}</svg>`;
   window.lpIcon = icon;
 
   /* ---------- Header + footer ---------- */
+  const t = window.lpT || ((k, f) => f);
+  const LANG = window.LP_LANG || "nl";
   const PAGES = [
-    ["home", "index.html", "HOME", "Home"],
-    ["bedrijven", "voor-bedrijven.html", "VOOR BEDRIJVEN", "Voor bedrijven"],
-    ["particulieren", "particulieren.html", "PARTICULIEREN", "Particulieren"],
-    ["huis", "het-huis.html", "HET HUIS", "Het huis"]
-  ];
+    ["home", "index.html", t("nav.home", "Home")],
+    ["bedrijven", "voor-bedrijven.html", t("nav.bedrijven", "Voor bedrijven")],
+    ["particulieren", "particulieren.html", t("nav.particulieren", "Particulieren")],
+    ["huis", "het-huis.html", t("nav.huis", "Het huis")]
+  ].map(([k, href, L]) => [k, href, L.toUpperCase(), L]);
+  const CONTACT = t("nav.contact", "Contact");
+  /* Language switch (Len 18 Dec): NL FR EN DE, active one orange with underline */
+  const langSwitch = (cls) => `<div class="lang ${cls}" role="group" aria-label="Taal">${icon("globe", "icon lang__globe")}${(window.LP_LANGS || ["nl", "fr", "en", "de"]).map((l) => `<button type="button" data-lang="${l}"${l === LANG ? ' aria-current="true"' : ""}>${l.toUpperCase()}</button>`).join("")}</div>`;
   const cur = document.body.dataset.page || "";
   const links = (upper) => PAGES.map(([k, href, U, L]) => `<li><a href="${href}"${k === cur ? ' aria-current="page"' : ""}>${upper ? U : L}</a></li>`).join("");
 
@@ -53,7 +60,8 @@
         <div class="wrap">
           <ul class="nav__links">${links(true)}</ul>
           <a href="index.html" class="nav__logo"><img src="assets/logo.png" alt="Chalet Les Plumes"></a>
-          <a href="contact.html" class="btn btn--orange nav__cta">Contact</a>
+          ${langSwitch("nav__lang")}
+          <a href="contact.html" class="btn btn--orange nav__cta">${CONTACT}</a>
           <button class="burger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
         </div>
       </nav>
@@ -61,14 +69,25 @@
         <div class="wrap">
           <a href="index.html"><img class="bar__logo" src="assets/logo.png" alt=""></a>
           <ul>${links(true)}</ul>
-          <a href="contact.html" class="btn btn--orange">Contact</a>
+          ${langSwitch("bar__lang")}
+          <a href="contact.html" class="btn btn--orange">${CONTACT}</a>
           <button class="burger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
         </div>
       </div>
       <div class="menu" id="menu" aria-hidden="true">
         <ul>${links(false)}</ul>
-        <a href="contact.html" class="btn btn--orange">Contact</a>
+        <a href="contact.html" class="btn btn--orange">${CONTACT}</a>
+        ${langSwitch("menu__lang")}
       </div>`;
+    document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== LANG && window.lpSetLang) window.lpSetLang(b.dataset.lang); }));
+    /* Keep the switch 24px left of the Contact button, whatever its width */
+    const placeLang = () => {
+      const cta = document.querySelector(".nav__cta"), sw = document.querySelector(".nav__lang");
+      if (!cta || !sw) return;
+      sw.style.right = (cta.offsetParent ? cta.offsetParent.clientWidth - cta.offsetLeft + 24 : 0) + "px";
+      sw.style.top = (cta.offsetTop + cta.offsetHeight / 2) + "px";
+    };
+    placeLang(); addEventListener("resize", placeLang); document.fonts && document.fonts.ready.then(placeLang);
     const menu = document.getElementById("menu");
     const setMenu = (open) => {
       document.body.classList.toggle("menu-open", open);
@@ -93,11 +112,11 @@
             </div>
             <div class="reveal" style="--d:.1s">
               <h4>MENU</h4>
-              <ul>${links(false)}<li><a href="contact.html"${cur === "contact" ? ' aria-current="page"' : ""}>Contact</a></li></ul>
+              <ul>${links(false)}<li><a href="contact.html"${cur === "contact" ? ' aria-current="page"' : ""}>${CONTACT}</a></li></ul>
             </div>
             <div class="reveal" style="--d:.2s">
               <h4>Contact</h4>
-              <ul><li><a href="mailto:welkom@lesplumes.be">welkom@lesplumes.be</a></li></ul>
+              <ul><li><a href="mailto:veerle@lesplumes.be">veerle@lesplumes.be</a></li></ul>
             </div>
           </div>
           <div class="footer__bottom">

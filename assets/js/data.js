@@ -95,18 +95,19 @@ window.EVENTS = [
 /* Spaces of the house (Het huis overview). Source: Airbnb listing 728986166377054024 (single source of truth).
    Bedroom numbers and photos follow the Airbnb photo tour. */
 window.SPACES = [
-  { name: "Keuken en bar", group: "Leven", icon: "utensils", photo: "assets/gallery4.jpg", specs: ["Gelijkvloers", "Met salon en open haard", "Rustigste deel van het huis"] },
+  { name: "Keuken en bar", group: "Leven", icon: "utensils", photo: "assets/fotos-dec2026/05-doorkijk-naar-keuken.jpg", specs: ["Gelijkvloers", "Met salon en open haard", "Rustigste deel van het huis"] },
   { name: "Keuken eerste verdiep", group: "Leven", icon: "utensils", photo: "assets/gallery1.jpg", specs: ["Volledig uitgerust", "Philips espressomachine", "Servies van keramist Lampecco"] },
   { name: "Salon met leemkachel", group: "Leven", icon: "home", photo: "assets/particulieren.jpg", specs: ["Eerste verdiep", "Leeshoek en spelletjeshoek"] },
   { name: "Tweede verdiep", group: "Leven", icon: "sun", photo: "assets/gallery3.jpg", specs: ["Salon met beamer", "Bureau", "Speelkamer met boeken en spelletjes"] },
-  { name: "Slaapkamer 1", group: "Slapen", icon: "bed", photo: "assets/rooms/slaapkamer-1.jpg", specs: ["Gelijkvloers", "2 eenpersoonsbedden", "Gedeelde badkamers"] },
+  { name: "Slaapkamer 1", group: "Slapen", icon: "bed", photo: "assets/fotos-dec2026/04-slaapkamer.jpg", specs: ["Gelijkvloers", "2 eenpersoonsbedden", "Gedeelde badkamers"] },
   { name: "Slaapkamer 2", group: "Slapen", icon: "bed", photo: "assets/rooms/slaapkamer-2.jpg", specs: ["Gelijkvloers", "2 eenpersoonsbedden", "Gedeelde badkamers"] },
   { name: "Slaapkamer 3", group: "Slapen", icon: "bed", photo: "assets/rooms/slaapkamer-3.jpg", specs: ["Gelijkvloers", "2 eenpersoonsbedden", "Gedeelde badkamers"] },
   { name: "Slaapkamer 4", group: "Slapen", icon: "bed", photo: "assets/rooms/slaapkamer-4.jpg", specs: ["Eerste verdiep", "2 twijfelaars"] },
   { name: "Slaapkamer 5", group: "Slapen", icon: "bed", photo: "assets/rooms/slaapkamer-5.jpg", specs: ["Eerste verdiep", "Kingsize bed", "Eigen badkamer"] },
   { name: "Slaapkamer 6", group: "Slapen", icon: "bed", photo: "assets/rooms/slaapkamer-6.jpg", specs: ["Eerste verdiep", "Kingsize bed en stapelbed", "Eigen badkamer"] },
   { name: "Grote badkamer", group: "Slapen", icon: "bath", photo: "assets/gallery5.jpg", specs: ["Eerste verdiep", "Bad en douche"] },
-  { name: "Finse sauna", group: "Wellness", icon: "flame", photo: "assets/gallery4.jpg", specs: ["Nieuw", "Badjassen en handdoeken"] },
+  { name: "Finse sauna", group: "Wellness", icon: "flame", photo: "assets/fotos-dec2026/16-sauna-binnen-staand.jpg", specs: ["Nieuw", "Badjassen en handdoeken"] },
   { name: "Terras", group: "Buiten", icon: "sun", photo: "assets/hero.jpg", specs: ["Eerste verdiep", "Gasbarbecue", "Buiteneethoek"] },
-  { name: "Tuin aan de Semois", group: "Buiten", icon: "tree", photo: "assets/bedrijven.jpg", specs: ["Kampvuur met driepikkel en dutch oven", "Hangmat en kajak", "Pingpong en speeltuin"] }
+  { name: "Tuin aan de Semois", group: "Buiten", icon: "tree", photo: "assets/bedrijven.jpg", specs: ["Kampvuur met driepikkel en dutch oven", "Hangmat en kajak", "Pingpong en speeltuin"] },
+  { name: "Tent aan het water", group: "Buiten", icon: "tent", photo: "assets/fotos-dec2026/18-tent-aan-het-water-staand.jpg", specs: ["Ruime belltent aan de oever", "Geschikt voor yoga en meditatie", "Met zicht op de Semois"] }
 ];

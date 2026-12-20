@@ -8,26 +8,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&family=Inter:wght@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
-<link rel="stylesheet" href="assets/css/site.css?v=20261129h">
+<link rel="stylesheet" href="assets/css/site.css?v=20261218a">
 </head>
 <body data-page="contact">
 
 <header class="ev-hero">
   <div data-header data-variant="split"></div>
-  <div class="ph"><img src="assets/bedrijven.jpg" alt="Chalet Les Plumes vanuit de tuin"></div>
+  <div class="ph"><img src="assets/fotos-dec2026/11-chalet-lichtjes-avond.jpg" alt="Chalet Les Plumes met lichtjes 's avonds"></div>
   <div class="ev-hero__text">
-    <h1 class="split-words">Contact</h1>
-    <p class="reveal" style="--d:.25s">Vragen over een verblijf, een retreat of een bedrijfsevent? Laat een bericht achter, we komen zo snel mogelijk bij je terug.</p>
+    <h1 class="split-words" data-i18n="contact.h1">Contact</h1>
+    <p class="reveal" style="--d:.25s" data-i18n="contact.p">Vragen over een verblijf, een retreat of een bedrijfsevent? Laat een bericht achter, we komen zo snel mogelijk bij je terug.</p>
     <ul class="meta reveal" style="--d:.35s">
-      <li><i data-icon="mail"></i><a href="mailto:welkom@lesplumes.be">welkom@lesplumes.be</a></li>
+      <li><i data-icon="mail"></i><a href="mailto:veerle@lesplumes.be">veerle@lesplumes.be</a></li>
       <li><i data-icon="pin"></i>Chiny, Gaume</li>
-      <li><i data-icon="external"></i><a href="https://www.airbnb.be/rooms/728986166377054024" target="_blank" rel="noopener">Particulieren boeken via Airbnb</a></li>
+      <li><i data-icon="right"></i><a href="#bericht" data-i18n="contact.direct">Particulieren boeken rechtstreeks via dit formulier</a></li>
     </ul>
   </div>
 </header>
 
 <main>
-  <section class="section section--sand35">
+  <section class="section section--sand35" id="bericht">
     <div class="wrap cta">
       <div>
         <h2 class="reveal">Stuur ons een bericht</h2>
@@ -53,10 +53,11 @@
 </main>
 
 <div data-footer></div>
-<script src="assets/js/data.js?v=20261129h"></script>
+<script src="assets/js/i18n.js?v=20261218a"></script>
+<script src="assets/js/data.js?v=20261218a"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/nl.min.js"></script>
-<script src="assets/js/site.js?v=20261129h"></script>
+<script src="assets/js/site.js?v=20261218a"></script>
 <script>
   // Prefill when coming from an event page (contact.html?event=slug)
   const slug = new URLSearchParams(location.search).get("event");
