@@ -1,13 +1,14 @@
 /* Events collection.
    Stand-in for the future WordPress CMS collection (one entry = one event page).
    Fields map 1:1 to future custom fields: slug, status, title, dates, short, image, photos, intro, body, program, price, host, spots.
-   Titles, dates and short texts come from the Figma design; the rest is written from the Airbnb listing. Prices are "Op aanvraag" until known. */
+   Titles, dates and short texts come from the Figma design; the rest is written from the Airbnb listing. Prices are "Op aanvraag" until known.
+   All events are EXAMPLES (placeholders): Veerle and Arin will enter their own events in WordPress. Upcoming dates in 2027, past ones in 2026 (Len, 20 Dec 2026). */
 window.EVENTS = [
   {
     slug: "inner-stillness",
     status: "upcoming",
     title: "Inner Stillness Event",
-    dates: "21 – 23 juni 2025",
+    dates: "21 – 23 mei 2027",
     short: "Een driedaagse stilte-ervaring met dagelijkse yogasessies, begeleide meditaties en vegetarische maaltijden. Kom thuis in jezelf, in een omgeving die rust ademt.",
     image: "assets/retreat1.jpg",
     photos: ["assets/retreat1.jpg", "assets/gallery3.jpg", "assets/gallery1.jpg"],
@@ -23,7 +24,7 @@ window.EVENTS = [
     slug: "creative-flow",
     status: "upcoming",
     title: "Creative Flow Weekend",
-    dates: "12 – 14 juli 2025",
+    dates: "9 – 11 juli 2027",
     short: "Verbind met je creativiteit via intuïtief schilderen, natuurwandelingen en journaling. Geen ervaring nodig, wel zin in expressie en plezier.",
     image: "assets/retreat2.jpg",
     photos: ["assets/retreat2.jpg", "assets/gallery2.jpg", "assets/gallery4.jpg"],
@@ -39,7 +40,7 @@ window.EVENTS = [
     slug: "reset-recharge",
     status: "upcoming",
     title: "Reset & Recharge for Teams",
-    dates: "4 – 5 september 2025",
+    dates: "16 – 17 september 2027",
     short: "Een tweedaagse offsite voor kleine teams (4–10 personen) met focus op communicatie, stressregulatie en samenwerking. Coaching, beweging en stilte in balans.",
     image: "assets/retreat3.jpg",
     photos: ["assets/retreat3.jpg", "assets/bedrijven.jpg", "assets/gallery5.jpg"],
@@ -52,10 +53,10 @@ window.EVENTS = [
     program: []
   },
   {
-    slug: "inner-stillness-2025",
+    slug: "inner-stillness-2026",
     status: "past",
     title: "Inner Stillness Event",
-    dates: "21 – 23 juni 2025",
+    dates: "19 – 21 juni 2026",
     short: "Een driedaagse stilte-ervaring met dagelijkse yogasessies, begeleide meditaties en vegetarische maaltijden.",
     image: "assets/gallery3.jpg",
     photos: ["assets/gallery3.jpg", "assets/gallery1.jpg", "assets/gallery5.jpg"],
@@ -65,10 +66,10 @@ window.EVENTS = [
     program: []
   },
   {
-    slug: "reset-recharge-2025",
+    slug: "reset-recharge-2026",
     status: "past",
     title: "Reset & Recharge for Teams",
-    dates: "4 – 5 september 2025",
+    dates: "3 – 4 september 2026",
     short: "Een tweedaagse offsite voor kleine teams (4–10 personen) met focus op communicatie, stressregulatie en samenwerking.",
     image: "assets/memory.jpg",
     photos: ["assets/memory.jpg", "assets/retreat3.jpg", "assets/bedrijven.jpg"],
@@ -78,10 +79,10 @@ window.EVENTS = [
     program: []
   },
   {
-    slug: "creative-flow-2025",
+    slug: "creative-flow-2026",
     status: "past",
     title: "Creative Flow Weekend",
-    dates: "12 – 14 juli 2025",
+    dates: "10 – 12 juli 2026",
     short: "Intuïtief schilderen, natuurwandelingen en journaling. Geen ervaring nodig, wel zin in expressie en plezier.",
     image: "assets/gallery2.jpg",
     photos: ["assets/gallery2.jpg", "assets/gallery4.jpg", "assets/particulieren.jpg"],
