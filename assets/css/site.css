@@ -485,3 +485,4 @@ body.menu-open .menu li:nth-child(4) a{transition-delay:.15s}
 .bar ul{margin-right:0}
 .menu__lang{margin-top:32px;font-size:14px;gap:16px}
 @media (max-width:820px){.nav__lang,.bar__lang{display:none}}
+.hero__img img{position:absolute;inset:0} /* fill the hero half so object-position works (Len 20 Dec) */
